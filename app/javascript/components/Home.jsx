@@ -1,5 +1,94 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 export default function Home() {
 
+    const [ users, setUsers ] = useState([])
+    const [currentUser, setCurrentUser ] = useState({})
+    const [ chatPartners, setChatPartners ] = useState([])
+    const navigate = useNavigate()
+
+    useEffect(() => {
+        fetch("user/me")
+        .then((res) =>{
+            if(res.ok) {
+                return res.json()
+            }
+
+            throw new Error("Network response was not ok.");
+        })
+        .then((res) => setCurrentUser(res))
+    }, [])
+
+    useEffect(() => {
+        fetch("user/index")
+        .then((res) => {
+            if(res.ok) {
+                return res.json()
+            }
+            throw new Error("Network response was not ok.");
+        })
+        .then((res) => setUsers(res))
+    }, [])
+
+    useEffect(() => {
+        fetch("chats/index")
+        .then((res) => {
+            if(res.ok) {
+                return res.json()
+            }
+            throw new Error("Network response was not ok.");
+        })
+        .then((res) => setChatPartners(res))
+    }, [])
+
+const handleNewChat = (user) => {
+        const url = "chats/create"
+        const body = {
+            user_id: user.id
+        };
+
+    const token = document.querySelector('meta[name="csrf-token"]').content;
+    fetch(url, {
+      method: "POST",
+      headers: {
+        "X-CSRF-Token": token,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+    })
+      .then((response) => {
+        if (response.ok) {
+          return response.json();
+        }
+        throw new Error("Network response was not ok.");
+      })
+      .then( chat => navigate(`/chats/${ chat.id }`))
+};
+const handleContinue = (id) => {
+    fetch(`chats/${id}`)
+    .then((response) => {
+        if (response.ok) {
+          return response.json();
+        }
+        throw new Error("Network response was not ok.");
+      })
+      .then( chat => navigate(`/chat/${ chat.id }`))
+  };
+
+
+    return (
+        <div id="homepage-container">
+            <div> Your mail: {currentUser.email}</div>
+            <ul>
+                <h2>All Users:</h2>
+                { users.filter((user) => user.id !== currentUser.id).map((user) => {
+                    return  (<div className="user-item-container">
+                        <li>{user.email} </li>
+                        { !chatPartners.some((partner) => partner.id === user.id) && <button onClick={ () => handleNewChat(user) }>Start Chat</button>}
+                        { chatPartners.some((partner) => partner.id === user.id) && <button onClick={ () => handleContinue(user.id)}>Continue Chatting</button>}
+                    </div>)
+                })}
+            </ul>
+        </div>
+    )
 }

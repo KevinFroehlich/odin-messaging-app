@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  messager: one
+  chat: one
+  content: MyText
+
+two:
+  messager: two
+  chat: two
+  content: MyText
