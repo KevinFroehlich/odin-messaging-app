@@ -62,7 +62,7 @@ const handleNewChat = (user) => {
         }
         throw new Error("Network response was not ok.");
       })
-      .then( chat => navigate(`/chats/${ chat.id }`))
+      .then( chat => navigate(`/chat/${ chat.id }`))
 };
 const handleContinue = (id) => {
     fetch(`chats/${id}`)
@@ -75,16 +75,39 @@ const handleContinue = (id) => {
       .then( chat => navigate(`/chat/${ chat.id }`))
   };
 
-console.log(currentUser)
+ const handleSignOut = () => {
+    const csrfToken = document.querySelector(
+      'meta[name="csrf-token"]'
+    ).content;
+
+     fetch("/users/sign_out", {
+      method: "DELETE",
+      headers: {
+        "X-CSRF-Token": csrfToken,
+        "Accept": "application/json"
+      },
+      credentials: "same-origin"
+    })
+    .then((res) => {
+        if(res.ok) {
+            window.location.href = "/";
+        }
+    })
+
+  };
     return (
         <div id="homepage-container">
+            <div className="nav">
+                 <button onClick={ handleSignOut }>Sign Out</button>
+                 {!currentUser.profile && <Link to="/profile/new">Create new Profile</Link>}
+                 {currentUser.profile && <Link to="/profile" className="link">Profile</Link>}
+            </div>
             {currentUser.profile &&  <div>
-                <Link to="/profile" className="link">Profile</Link>
                 <img src={ currentUser.profile.pic_url } alt="" height="200px" width="200px" />
                 <div> Greetings, {currentUser.profile.name }</div>
                 </div> }
             {!currentUser.profile && <div> Greetings, {currentUser.email}</div>}
-            {!currentUser.profile && <Link to="/profile/new">Create new Profile</Link>}
+    
             <ul>
                 <h2>All Users:</h2>
                 { users.filter((user) => user.id !== currentUser.id).map((user) => {

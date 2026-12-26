@@ -5,7 +5,7 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    
     align-items: center;
     gap: 15px;
 }
@@ -74,7 +74,7 @@ a {
     border: 2px solid gray;
     border-radius: 20px;
     text-align: center;
-    width: 70px;
+    width: 200px;
 }
 
 form {
@@ -85,11 +85,13 @@ form {
     gap: 10px;
 }
 .link {
-    display: block;
+    display: flex;
     border: 2px solid gray;
     border-radius: 20px;
-    text-align: center;
-    width: 70px;
+    width: 100px;
+    height: 30px;
+    justify-content: center;
+    align-items: center;
 }
 
 .profile-container {
@@ -100,4 +102,27 @@ form {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+.log-in-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.sign-in-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sign-in-buttons input, .sign-in-buttons p, .sign-in-buttons a {
+    display: block;
+    width: 200px;
+}
+
+.nav {
+    display: flex;
+    gap: 30px;
 }
