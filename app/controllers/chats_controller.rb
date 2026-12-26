@@ -6,6 +6,11 @@ class ChatsController < ApplicationController
     render json: chatPartners
   end
 
+  def chatters
+    chatters = Chat.find(params[:id]).users
+    render json: chatters, include: :profile
+  end
+
   def show
      chat = current_user.chats
                      .joins(:users)

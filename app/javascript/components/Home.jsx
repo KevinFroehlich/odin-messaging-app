@@ -75,17 +75,23 @@ const handleContinue = (id) => {
       .then( chat => navigate(`/chat/${ chat.id }`))
   };
 
-
+console.log(currentUser)
     return (
         <div id="homepage-container">
-            <div> Your mail: {currentUser.email}</div>
+            {currentUser.profile &&  <div>
+                <Link to="/profile" className="link">Profile</Link>
+                <img src={ currentUser.profile.pic_url } alt="" height="200px" width="200px" />
+                <div> Greetings, {currentUser.profile.name }</div>
+                </div> }
+            {!currentUser.profile && <div> Greetings, {currentUser.email}</div>}
+            {!currentUser.profile && <Link to="/profile/new">Create new Profile</Link>}
             <ul>
                 <h2>All Users:</h2>
                 { users.filter((user) => user.id !== currentUser.id).map((user) => {
                     return  (<div className="user-item-container">
                         <li>{user.email} </li>
                         { !chatPartners.some((partner) => partner.id === user.id) && <button onClick={ () => handleNewChat(user) }>Start Chat</button>}
-                        { chatPartners.some((partner) => partner.id === user.id) && <button onClick={ () => handleContinue(user.id)}>Continue Chatting</button>}
+                        { chatPartners.some((partner) => partner.id === user.id) && <button onClick={ () => handleContinue(user.id)}>Continue</button>}
                     </div>)
                 })}
             </ul>

@@ -5,7 +5,14 @@ class UserController < ApplicationController
   end
 
   def me
-    user = current_user
-    render json: user
+  user = current_user
+
+  render json: user.as_json(
+    include: {
+      profile: {
+        methods: [ :pic_url ]
+      }
+    }
+  )
   end
 end
